@@ -8,7 +8,8 @@ export default function Onboarding({ onComplete }) {
     hunterName: "",
     gender: "Male",
     height: "",
-    weight: ""
+    weight: "",
+    age: ""
   });
 
   const handleSubmit = async () => {
@@ -87,6 +88,13 @@ export default function Onboarding({ onComplete }) {
             placeholder="Weight (kg)" 
             type="number"
             onChange={e => setData({...data, weight: e.target.value})} 
+            style={{ padding: 10, background: 'rgba(0,0,0,0.5)', border: '1px solid var(--neon-blue)', color: 'white', borderRadius: 4 }}
+        />
+        <input 
+            className="input-field" 
+            placeholder="Age" 
+            type="number"
+            onChange={e => setData({...data, age: e.target.value})} 
             style={{ padding: 10, background: 'rgba(0,0,0,0.5)', border: '1px solid var(--neon-blue)', color: 'white', borderRadius: 4 }}
         />
         <button 

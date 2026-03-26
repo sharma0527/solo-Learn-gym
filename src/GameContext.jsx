@@ -2,6 +2,7 @@ import { createContext, useContext, useReducer, useCallback, useEffect, useState
 import { auth, rtdb as db } from './firebase';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { ref, get, set, query, orderByChild, equalTo } from 'firebase/database';
+import { generateTasks, generateDietPlan } from './generateTasks';
 
 // ── Default Data ──
 const defaultQuests = [
@@ -73,7 +74,7 @@ function playAlertSound() {
 }
 
 const initialState = {
-  player: { name: 'PLAYER', hunterName: 'Unknown', xp: 0, coins: 50, streak: 0, stats: { str: 5, int: 5, agi: 5, vit: 5, discipline: 5 } },
+  player: { name: 'PLAYER', hunterName: 'Unknown', xp: 0, coins: 50, streak: 0, stats: { str: 5, int: 5, agi: 5, vit: 5, discipline: 5 }, age: "", height: "", weight: "", gender: "Male" },
   quests: JSON.parse(JSON.stringify(defaultQuests)),
   rewards: JSON.parse(JSON.stringify(defaultRewards)),
   messages: [
@@ -90,6 +91,7 @@ const initialState = {
   alarmTime: '', // Format: 'HH:MM'
   isAlarmTriggered: false,
   lastResetDate: new Date().toDateString(),
+  dietPlan: null,
 };
 
 function reducer(state, action) {
@@ -113,7 +115,9 @@ function reducer(state, action) {
       // Check if it's a new day to automatically reset quests
       const today = new Date().toDateString();
       const needsReset = (action.data.lastResetDate || state.lastResetDate) !== today;
-      const loadedQuests = needsReset ? JSON.parse(JSON.stringify(defaultQuests)) : (action.data.quests || state.quests);
+      
+      const loadedQuests = needsReset ? generateTasks(action.data.player || state.player) : (action.data.quests || state.quests);
+      const dietPlan = action.data.player ? generateDietPlan(action.data.player) : state.dietPlan;
       
       const msgs = [
         { text: '☁️ CLOUD DATA LOADED — Your progress has been synced.', type: 'info', icon: 'cloud_done', time: ts() },
@@ -132,6 +136,7 @@ function reducer(state, action) {
           hunterName: action.data.player?.hunterName || action.data.userName || state.userName || 'Unknown' 
         },
         quests: loadedQuests,
+        dietPlan: dietPlan,
         rewards: action.data.rewards || state.rewards,
         alarmTime: action.data.alarmTime || state.alarmTime,
         lastResetDate: today,
@@ -205,6 +210,7 @@ function reducer(state, action) {
           messages: msgs,
           levelUp: levelUp,
           popup: levelUp ? null : { title: 'QUEST COMPLETE', message: `"${q.title}"\n+${q.xp} XP  •  +${q.coins} Coins`, icon: 'check_circle', color: 'var(--neon-green)' },
+          dietPlan: state.dietPlan
         };
       }
       return { ...state, quests };

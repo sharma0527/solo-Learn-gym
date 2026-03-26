@@ -9,7 +9,7 @@ const statConfig = [
 ];
 
 export default function StatusScreen() {
-  const { player, level, xpInLevel, title, rank, completedCount, quests } = useGame();
+  const { player, level, xpInLevel, title, rank, completedCount, quests, dietPlan } = useGame();
   const xpPercent = xpInLevel;
 
   return (
@@ -85,23 +85,44 @@ export default function StatusScreen() {
         </div>
       </div>
 
-      {/* ── Info Cards ── */}
-      <div className="info-row anim-slide-up anim-delay-4" style={{ marginTop: 12 }}>
-        <div className="glass-card glow-gold info-card">
-          <span className="mi" style={{ color: 'var(--gold)' }}>monetization_on</span>
-          <span className="info-value" style={{ color: 'var(--gold)' }}>{player.coins}</span>
-          <span className="info-label">COINS</span>
+      {/* ── Physical Stats & Diet Plan ── */}
+      <div className="glass-card glow-blue anim-slide-up anim-delay-5" style={{ marginTop: 12, padding:15 }}>
+        <h3 style={{ fontFamily: 'var(--font-heading)', color: 'var(--neon-blue)', marginBottom: 15, fontSize: 16 }}>PHYSICAL DATA</h3>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, fontSize: 13 }}>
+          <div style={{ border: '1px solid rgba(0,212,255,0.2)', padding: 8, borderRadius: 4 }}>
+            <span style={{ color: 'var(--text-muted)' }}>AGE:</span> <span style={{ color: 'white' }}>{player.player?.age || player.age || '--'}</span>
+          </div>
+          <div style={{ border: '1px solid rgba(0,212,255,0.2)', padding: 8, borderRadius: 4 }}>
+            <span style={{ color: 'var(--text-muted)' }}>BMI:</span> <span style={{ color: 'var(--neon-green)' }}>{dietPlan?.bmi || '--'}</span>
+          </div>
+          <div style={{ border: '1px solid rgba(0,212,255,0.2)', padding: 8, borderRadius: 4 }}>
+            <span style={{ color: 'var(--text-muted)' }}>HEIGHT:</span> <span style={{ color: 'white' }}>{player.player?.height || player.height || '--'} cm</span>
+          </div>
+          <div style={{ border: '1px solid rgba(0,212,255,0.2)', padding: 8, borderRadius: 4 }}>
+            <span style={{ color: 'var(--text-muted)' }}>WEIGHT:</span> <span style={{ color: 'white' }}>{player.player?.weight || player.weight || '--'} kg</span>
+          </div>
         </div>
-        <div className="glass-card glow-orange info-card">
-          <span className="mi" style={{ color: 'var(--neon-orange)' }}>local_fire_department</span>
-          <span className="info-value" style={{ color: 'var(--neon-orange)' }}>{player.streak}</span>
-          <span className="info-label">STREAK</span>
-        </div>
-        <div className="glass-card info-card" style={{ borderColor: 'rgba(0,255,136,0.25)', boxShadow: '0 0 10px rgba(0,255,136,0.08)' }}>
-          <span className="mi" style={{ color: 'var(--neon-green)' }}>check_circle</span>
-          <span className="info-value" style={{ color: 'var(--neon-green)' }}>{completedCount}/{quests.length}</span>
-          <span className="info-label">QUESTS</span>
-        </div>
+
+        {dietPlan && (
+          <div style={{ marginTop: 20, borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 15 }}>
+            <h3 style={{ fontFamily: 'var(--font-heading)', color: 'var(--gold)', marginBottom: 10, fontSize: 16 }}>SYSTEM RECOMMENDED DIET ({dietPlan.goal})</h3>
+            <div style={{ background: 'rgba(255,215,0,0.05)', padding: 12, borderRadius: 8, borderLeft: '3px solid var(--gold)' }}>
+              <div style={{ marginBottom: 10, fontSize: 14 }}>
+                <span style={{ fontWeight: 700 }}>Daily Calories:</span> <span style={{ color: 'var(--gold)' }}>{dietPlan.calories} kcal</span>
+                <br/>
+                <span style={{ fontWeight: 700 }}>Daily Protein:</span> <span style={{ color: 'var(--neon-blue)' }}>{dietPlan.protein}g</span>
+              </div>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: 12, color: 'var(--text-secondary)' }}>
+                {dietPlan.meals.map((meal, idx) => (
+                  <li key={idx} style={{ marginBottom: 6, display: 'flex', gap: 8 }}>
+                    <span className="mi" style={{ fontSize: 14, color: 'var(--gold)' }}>restaurant</span>
+                    {meal}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

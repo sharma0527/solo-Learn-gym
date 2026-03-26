@@ -65,16 +65,20 @@ function AppContent() {
 
   useEffect(() => {
       const checkUser = async () => {
-          if (loggedIn && auth.currentUser) {
+          if (loggedIn) {
               try {
-                  const userRef = ref(db, "players/" + auth.currentUser.uid);
+                  const dbKey = auth.currentUser ? auth.currentUser.uid : localStorage.getItem("hunterName")?.toLowerCase();
+                  if (!dbKey) {
+                      setNeedsOnboarding(false);
+                      return;
+                  }
+                  const userRef = ref(db, "players/" + dbKey);
                   const userSnap = await get(userRef);
                   if (!userSnap.exists()) {
                       setNeedsOnboarding(true);
                   }
               } catch (error) {
                   console.error("ERROR checking user:", error);
-                  // Default to no onboarding if offline/failing to avoid hard lock
               } finally {
                   setOnboardingChecked(true);
               }
@@ -114,7 +118,8 @@ function AppContent() {
     return <Onboarding onComplete={async () => {
       setNeedsOnboarding(false);
       try {
-          const userRef = ref(db, "players/" + auth.currentUser.uid);
+          const dbKey = auth.currentUser ? auth.currentUser.uid : localStorage.getItem("hunterName")?.toLowerCase();
+          const userRef = ref(db, "players/" + dbKey);
           const userSnap = await get(userRef);
           if (userSnap.exists()) {
              await createDailyTasks(userSnap.val());
