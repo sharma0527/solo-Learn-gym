@@ -1,0 +1,12 @@
+{
+  "appId": "com.sololearn.system",
+  "appName": "Solo Learn",
+  "webDir": "dist",
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": false,
+      "providers": ["google.com"],
+      "webClientId": "287982361978-7055855449751887135.apps.googleusercontent.com"
+    }
+  }
+}

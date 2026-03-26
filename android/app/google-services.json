@@ -1,0 +1,42 @@
+{
+  "project_info": {
+    "project_number": "287982361978",
+    "project_id": "solo-learn-2cecc",
+    "storage_bucket": "solo-learn-2cecc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:287982361978:android:7a789688c4a8ca5c0b0ac3",
+        "android_client_info": {
+          "package_name": "com.sololearn.system"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "287982361978-7055855449751887135.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sololearn.system",
+            "certificate_hash": "12f12b5def590fc51e8110223850cea74996f989b4615848c584d942c416a548"
+          }
+        },
+        {
+          "client_id": "287982361978-7055855449751887135.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZ3c9igX867lBreGZKHfILTUEMQS0r_V4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,78 @@
+﻿
+> Configure project :app
+WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+
+> Configure project :capacitor-cordova-android-plugins
+WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+
+> Task :app:signingReport
+Variant: debug
+Config: debug
+Store: C:\Users\chili\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: F0:F1:0A:50:9C:AB:4D:D3:98:6F:B2:28:07:08:4D:94
+SHA1: 4C:8B:A6:27:2F:9E:FA:25:20:DE:F8:A8:B3:6C:71:B9:9A:97:65:48
+SHA-256: 12:F1:2B:5D:EF:59:0F:C5:1E:81:10:22:38:50:CE:A7:49:96:F9:89:B4:61:58:48:C5:84:D9:42:C4:16:A5:48
+Valid until: Wednesday, August 4, 2055
+----------
+Variant: release
+Config: null
+Store: null
+Alias: null
+----------
+Variant: debugAndroidTest
+Config: debug
+Store: C:\Users\chili\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: F0:F1:0A:50:9C:AB:4D:D3:98:6F:B2:28:07:08:4D:94
+SHA1: 4C:8B:A6:27:2F:9E:FA:25:20:DE:F8:A8:B3:6C:71:B9:9A:97:65:48
+SHA-256: 12:F1:2B:5D:EF:59:0F:C5:1E:81:10:22:38:50:CE:A7:49:96:F9:89:B4:61:58:48:C5:84:D9:42:C4:16:A5:48
+Valid until: Wednesday, August 4, 2055
+----------
+
+> Task :capacitor-android:signingReport
+Variant: debugAndroidTest
+Config: debug
+Store: C:\Users\chili\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: F0:F1:0A:50:9C:AB:4D:D3:98:6F:B2:28:07:08:4D:94
+SHA1: 4C:8B:A6:27:2F:9E:FA:25:20:DE:F8:A8:B3:6C:71:B9:9A:97:65:48
+SHA-256: 12:F1:2B:5D:EF:59:0F:C5:1E:81:10:22:38:50:CE:A7:49:96:F9:89:B4:61:58:48:C5:84:D9:42:C4:16:A5:48
+Valid until: Wednesday, August 4, 2055
+----------
+
+> Task :capacitor-browser:signingReport
+Variant: debugAndroidTest
+Config: debug
+Store: C:\Users\chili\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: F0:F1:0A:50:9C:AB:4D:D3:98:6F:B2:28:07:08:4D:94
+SHA1: 4C:8B:A6:27:2F:9E:FA:25:20:DE:F8:A8:B3:6C:71:B9:9A:97:65:48
+SHA-256: 12:F1:2B:5D:EF:59:0F:C5:1E:81:10:22:38:50:CE:A7:49:96:F9:89:B4:61:58:48:C5:84:D9:42:C4:16:A5:48
+Valid until: Wednesday, August 4, 2055
+----------
+
+> Task :capacitor-cordova-android-plugins:signingReport
+Variant: debugAndroidTest
+Config: debug
+Store: C:\Users\chili\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: F0:F1:0A:50:9C:AB:4D:D3:98:6F:B2:28:07:08:4D:94
+SHA1: 4C:8B:A6:27:2F:9E:FA:25:20:DE:F8:A8:B3:6C:71:B9:9A:97:65:48
+SHA-256: 12:F1:2B:5D:EF:59:0F:C5:1E:81:10:22:38:50:CE:A7:49:96:F9:89:B4:61:58:48:C5:84:D9:42:C4:16:A5:48
+Valid until: Wednesday, August 4, 2055
+----------
+
+> Task :capacitor-firebase-authentication:signingReport
+Variant: debugAndroidTest
+Config: debug
+Store: C:\Users\chili\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: F0:F1:0A:50:9C:AB:4D:D3:98:6F:B2:28:07:08:4D:94
+SHA1: 4C:8B:A6:27:2F:9E:FA:25:20:DE:F8:A8:B3:6C:71:B9:9A:97:65:48
+SHA-256: 12:F1:2B:5D:EF:59:0F:C5:1E:81:10:22:38:50:CE:A7:49:96:F9:89:B4:61:58:48:C5:84:D9:42:C4:16:A5:48
+Valid until: Wednesday, August 4, 2055
+----------
+
+BUILD SUCCESSFUL in 1s
+5 actionable tasks: 5 executed
